@@ -6040,13 +6040,6 @@ def index(context, node):
     context.add(result)
 
 
-@register_torch_op(torch_alias=["where.scalarself"])
-def where_scalarself(context: TranscriptionContext, node: InternalTorchIRNode):
-    cond, a, b = _get_inputs(context=context, node=node, expected=3)
-    output = mb.select(cond=cond, a=a, b=b)
-    context.add(output, node.name)
-
-
 @register_torch_op
 def ones(context, node):
     def _parse_positional_args(context, node) -> Tuple[Var, Optional[Var]]:
@@ -8162,7 +8155,7 @@ def _nonzero_as_tuple(context, node, x):
     context.add(result, node.name)
 
 
-@register_torch_op(torch_alias=["where.self", "where.scalarother"])
+@register_torch_op(torch_alias=["where.self", "where.scalarother", "where.scalarself"])
 def where(context, node):
     inputs = _get_inputs(context, node)
 
